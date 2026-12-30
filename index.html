@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EEF2FF">
+<title>Translation Practice | Private Study Zone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+/* ===== PSZ DESIGN TOKENS ===== */
+:root{
+  --primary:#4338CA; --primary-hover:#3730A3; --secondary:#6366F1; --accent:#818CF8;
+  --primary-light:#EEF2FF; --primary-soft:#E0E7FF;
+  --background:#F8FAFC; --surface:#FFFFFF; --surface-secondary:#F1F5F9; --hero-bg:#EEF2FF;
+  --footer-bg:#0F172A; --dark-section:#111827;
+  --heading:#0F172A; --heading-2:#1E293B; --body:#334155; --muted:#64748B; --placeholder:#94A3B8; --link:#4338CA;
+  --border:#E2E8F0; --border-strong:#CBD5E1; --divider:#F1F5F9; --input-border:#CBD5E1;
+  --success:#16A34A; --success-bg:#DCFCE7; --warning:#F59E0B; --warning-bg:#FEF3C7;
+  --danger:#DC2626; --danger-bg:#FEE2E2; --info:#0284C7; --info-bg:#E0F2FE;
+  --gold:#D4A017; --purple:#7C3AED;
+  --radius-sm:8px; --radius-md:10px; --radius-lg:16px; --radius-xl:20px; --radius-full:999px;
+  --shadow-sm:0 2px 8px rgba(15,23,42,.04); --shadow-card:0 4px 16px rgba(15,23,42,.05); --shadow-hover:0 12px 30px rgba(15,23,42,.10);
+  --grad-hero:linear-gradient(110deg,#EEF2FF 0%,#E0E7FF 55%,#FFFFFF 100%);
+  --grad-btn:linear-gradient(100deg,#4338CA 0%,#6366F1 100%);
+  --grad-footer:linear-gradient(110deg,#0F172A 0%,#1E1B4B 100%);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px;
+  --font:"Inter","Hind Siliguri",system-ui,sans-serif;
+  --font-bn:"Hind Siliguri",system-ui,sans-serif;
+  --bs-body-font-family:var(--font); --bs-body-color:var(--body);
+  --bs-body-bg:var(--background); --bs-body-line-height:1.6; --bs-heading-color:var(--heading);
+}
+
+/* ===== BASE ===== */
+html{color-scheme:light;scroll-padding:72px 0 140px;-webkit-text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent}
+:lang(bn){font-family:var(--font-bn)}
+[hidden]{display:none!important}
+.app{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.screen{flex:1;display:flex;flex-direction:column}
+.screen>main{flex:1;padding-top:var(--s4);padding-bottom:var(--s6)}
+.pad{padding-left:max(var(--s4),env(safe-area-inset-left));padding-right:max(var(--s4),env(safe-area-inset-right))}
+h1{font-size:clamp(1.75rem,8.5vw,2.25rem);font-weight:700;line-height:1.25;letter-spacing:-.01em;margin:var(--s3) 0 var(--s1)}
+h2,legend{font-size:1.25rem;font-weight:600;line-height:1.4;margin:0 0 var(--s3);color:var(--heading)}
+p{margin:0}
+section,fieldset{margin:var(--s5) 0 0;padding:0;border:0;min-width:0}
+.small-text{font-size:.8125rem;color:var(--muted)}
+:focus-visible{outline:3px solid var(--primary)!important;outline-offset:2px}
+
+/* ===== BUTTONS AND INPUTS ===== */
+.btn{--bs-btn-font-size:.9375rem;--bs-btn-font-weight:600;--bs-btn-border-radius:var(--radius-md);--bs-btn-focus-box-shadow:none;min-height:48px;min-width:44px;transition:background-color .15s,transform .1s}
+.btn:active{transform:scale(.97)}
+.btn-main{--bs-btn-color:var(--surface);--bs-btn-bg:var(--primary);--bs-btn-border-color:var(--primary);--bs-btn-hover-color:var(--surface);--bs-btn-hover-bg:var(--primary-hover);--bs-btn-hover-border-color:var(--primary-hover);--bs-btn-active-color:var(--surface);--bs-btn-active-bg:var(--primary-hover);--bs-btn-active-border-color:var(--primary-hover);--bs-btn-disabled-color:var(--body);--bs-btn-disabled-bg:var(--border);--bs-btn-disabled-border-color:var(--border);--bs-btn-disabled-opacity:1}
+.btn-line{--bs-btn-color:var(--primary);--bs-btn-bg:var(--surface);--bs-btn-border-color:var(--border-strong);--bs-btn-hover-color:var(--primary);--bs-btn-hover-bg:var(--primary-light);--bs-btn-hover-border-color:var(--primary);--bs-btn-active-color:var(--primary);--bs-btn-active-bg:var(--primary-soft);--bs-btn-active-border-color:var(--primary);--bs-btn-disabled-color:var(--muted);--bs-btn-disabled-bg:var(--surface-secondary);--bs-btn-disabled-border-color:var(--border)}
+#start{background-image:var(--grad-btn);border:0;min-height:52px}
+#start:hover:enabled,#start:active:enabled{background-image:none;background-color:var(--primary-hover)}
+#start:disabled{background-image:none}
+.form-control{min-width:0;min-height:48px;font-size:1rem;font-weight:600;color:var(--body);background:var(--surface);border-color:var(--input-border);border-radius:var(--radius-md);font-variant-numeric:tabular-nums}
+.form-control::placeholder{color:var(--placeholder)}
+.form-control:focus{color:var(--body);background:var(--surface);border-color:var(--primary);box-shadow:none}
+.form-control:disabled{background:var(--surface-secondary)}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input::-webkit-inner-spin-button{-webkit-appearance:none}
+
+/* ===== HOME ===== */
+.hero{background:var(--grad-hero);border-bottom:1px solid var(--primary-soft);padding-top:calc(var(--s4) + env(safe-area-inset-top));padding-bottom:var(--s5)}
+.brand{font-size:.9375rem;font-weight:700;color:var(--primary)}
+.card-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--s4)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);margin:0 0 var(--s4)}
+.stats dt{font-size:.8125rem;font-weight:400;color:var(--muted)}
+.stats dd{margin:0;font-weight:600;color:var(--heading-2);overflow-wrap:anywhere}
+.picker{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-card);padding:var(--s4) var(--s3)}
+.row3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:var(--s2);align-items:end}
+.row3 label{font-size:.8125rem;font-weight:600;color:var(--heading-2);min-width:0}
+.row3 .form-control{min-height:60px;margin-top:var(--s1);font-size:clamp(1.375rem,7vw,1.75rem);color:var(--heading)}
+.row3 .btn{min-height:60px;min-width:60px}
+.dual{position:relative;height:52px;margin-top:var(--s3);--a:0;--b:1}
+.track,.fill{position:absolute;top:23px;height:6px;border-radius:var(--radius-full);pointer-events:none}
+.track{left:22px;right:22px;background:var(--border)}
+.fill{left:calc(22px + (100% - 44px)*var(--a));width:calc((100% - 44px)*(var(--b) - var(--a)));background:var(--primary)}
+.dual input{position:absolute;left:0;top:4px;width:100%;height:44px;margin:0;-webkit-appearance:none;appearance:none;background:none;pointer-events:none;touch-action:pan-y}
+.dual input::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:44px;border-radius:50%;pointer-events:auto;cursor:grab;background:radial-gradient(circle,var(--surface) 0 9px,var(--primary) 10px 13px,transparent 14px)}
+.dual input::-moz-range-thumb{width:44px;height:44px;border:0;border-radius:50%;pointer-events:auto;background:radial-gradient(circle,var(--surface) 0 9px,var(--primary) 10px 13px,transparent 14px)}
+.dual input:active::-webkit-slider-thumb{background:radial-gradient(circle,var(--surface) 0 12px,var(--primary) 13px 18px,transparent 19px)}
+.dual input:active::-moz-range-thumb{background:radial-gradient(circle,var(--surface) 0 12px,var(--primary) 13px 18px,transparent 19px)}
+#error{color:var(--danger);background:var(--surface);border:1px solid var(--danger);border-radius:var(--radius-sm);padding:var(--s2) var(--s3);margin-top:var(--s2);font-size:.9375rem;font-weight:600}
+#error:empty{padding:0;margin:0;border:0}
+.stepper{display:grid;grid-template-columns:52px minmax(0,7rem) 52px;gap:var(--s2)}
+.stepper .form-control{text-align:center;font-size:1.25rem}
+.stepper .btn{padding:0;font-size:1.5rem}
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;background:var(--surface-secondary);border:1px solid var(--border);border-radius:var(--radius-md);--i:0}
+.seg::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);background:var(--primary);border-radius:var(--radius-sm);transform:translateX(calc(var(--i)*100%));transition:transform .2s}
+.seg.none::before{opacity:0}
+.seg label,.option{position:relative;display:block;min-width:0}
+.seg input,.option input{position:absolute;opacity:0}
+.seg span,.option span{display:flex;align-items:center;min-height:48px;padding:var(--s2) var(--s3);font-size:.9375rem;font-weight:500;line-height:1.35;cursor:pointer}
+.seg input:checked+span{color:var(--surface);font-weight:600}
+.option{margin-bottom:var(--s2)}
+.option span{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md)}
+.option input:checked+span{background:var(--primary-light);border-color:var(--primary);color:var(--primary);font-weight:600}
+input:focus-visible+span{outline:3px solid var(--primary);outline-offset:2px}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:48px;font-size:.9375rem;font-weight:600;color:var(--link);cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary svg{transition:transform .2s}
+details[open] summary svg{transform:rotate(180deg)}
+.form-range{height:44px}
+.form-range::-webkit-slider-runnable-track{background:var(--border)}
+.form-range::-moz-range-track{background:var(--border)}
+.form-range::-webkit-slider-thumb{width:24px;height:24px;margin-top:-8px;background:var(--primary);box-shadow:none}
+.form-range::-moz-range-thumb{width:24px;height:24px;background:var(--primary);box-shadow:none}
+.form-range:focus::-webkit-slider-thumb{box-shadow:none}
+.form-range:active::-webkit-slider-thumb{background:var(--primary);transform:scale(1.3)}
+footer{position:sticky;bottom:0;z-index:5;background:var(--surface);border-top:1px solid var(--border);padding-top:var(--s2);padding-bottom:calc(var(--s3) + env(safe-area-inset-bottom))}
+footer p{font-size:.8125rem;margin-bottom:var(--s2)}
+footer p.bad{color:var(--danger);font-weight:600}
+footer.typing{position:static}
+
+/* ===== PRACTICE ===== */
+.top,.bottom{position:sticky;z-index:5;background:var(--surface)}
+.top{top:0;border-bottom:1px solid var(--border);padding-top:env(safe-area-inset-top)}
+.top-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--s2);padding-top:var(--s1);padding-bottom:var(--s1)}
+#timer{font-size:1.5rem;font-weight:700;color:var(--heading);font-variant-numeric:tabular-nums}
+.done #timer{color:var(--success)}
+#label{font-size:.8125rem;font-weight:600;color:var(--heading-2)}
+#pause{justify-self:end;min-width:88px}
+.meter{height:2px;background:var(--border)}
+#meter{height:100%;background:var(--primary);transform:scaleX(0);transform-origin:left;transition:transform .2s}
+.badge-paused{display:table;background:var(--primary-light);color:var(--primary);border-radius:var(--radius-full);padding:var(--s1) var(--s3);margin-bottom:var(--s3);font-size:.8125rem;font-weight:600}
+#questions{list-style:none;margin:0;padding:0;font-size:15.5px;color:var(--heading-2)}
+#questions:focus{outline:none!important}
+.paused #questions{filter:blur(6px);opacity:.4;pointer-events:none;user-select:none}
+.q{display:grid;grid-template-columns:var(--num) 1fr;column-gap:6px;align-items:baseline;width:100%;min-height:44px;padding:var(--s2) 0;border:0;border-radius:var(--radius-sm);background:none;text-align:left;color:inherit;line-height:1.6}
+.q:active{background:var(--primary-light)}
+.num{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.q,.ans p{overflow-wrap:anywhere}
+.ans{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .2s,visibility .2s}
+.ans>div{overflow:hidden;min-height:0}
+.ans p{padding:0 0 var(--s2) calc(var(--num) + 6px);font-size:14.5px;color:var(--primary)}
+.open .ans{grid-template-rows:1fr;visibility:visible}
+#result{margin-top:var(--s5)}
+.bottom{bottom:0;display:flex;gap:var(--s3);border-top:1px solid var(--border);padding-top:var(--s2);padding-bottom:calc(var(--s2) + env(safe-area-inset-bottom))}
+.bottom .btn{flex:1;min-width:0;padding-left:var(--s2);padding-right:var(--s2)}
+#back.warn{background:var(--warning-bg);border-color:var(--warning);color:var(--heading)}
+
+@media(max-height:480px){
+  .hero{padding-top:calc(var(--s2) + env(safe-area-inset-top));padding-bottom:var(--s3)}
+  footer{padding-bottom:calc(var(--s1) + env(safe-area-inset-bottom))}
+  footer p{margin-bottom:var(--s1)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ===== HOME ===== -->
+<div class="screen" id="setup">
+  <header class="hero pad">
+    <div class="brand">Private Study Zone</div>
+    <h1>Translation Practice</h1>
+    <p lang="bn">খাতায় অনুবাদ লিখুন, তারপর উত্তর মিলিয়ে দেখুন।</p>
+  </header>
+  <main class="pad">
+    <section class="card-box mt-0" aria-labelledby="last-title">
+      <h2 id="last-title">Last session</h2>
+      <p id="no-last" class="small-text">No practice yet. After your first session, you can repeat it from here.</p>
+      <div id="last" hidden>
+        <dl class="stats">
+          <div><dt>Range</dt><dd id="l-range"></dd></div>
+          <div><dt>Questions</dt><dd id="l-count"></dd></div>
+          <div><dt>Time taken</dt><dd id="l-time"></dd></div>
+          <div><dt>Practised</dt><dd id="l-ago"></dd></div>
+        </dl>
+        <button type="button" class="btn btn-line" id="repeat">Practice again</button>
+        <p id="filled" class="small-text" role="status"></p>
+      </div>
+    </section>
+
+    <section class="picker" aria-labelledby="range-title">
+      <h2 id="range-title">Choose your range</h2>
+      <div class="row3" id="row">
+        <label>From<input class="form-control" id="from" type="number" inputmode="numeric" aria-describedby="error"></label>
+        <label>To<input class="form-control" id="to" type="number" inputmode="numeric" aria-describedby="error"></label>
+        <button type="button" class="btn btn-line" id="all">All</button>
+      </div>
+      <div class="dual" id="dual">
+        <div class="track"></div><div class="fill"></div>
+        <input type="range" id="s-from" min="1" aria-label="Range start">
+        <input type="range" id="s-to" min="1" aria-label="Range end">
+      </div>
+      <p id="range-text" class="small-text" aria-live="polite"></p>
+      <p id="error" aria-live="polite"></p>
+    </section>
+
+    <section>
+      <h2><label for="count">Number of questions</label></h2>
+      <div class="stepper">
+        <button type="button" class="btn btn-line" id="minus" aria-label="One question fewer">−</button>
+        <input class="form-control" id="count" type="number" inputmode="numeric">
+        <button type="button" class="btn btn-line" id="plus" aria-label="One question more">+</button>
+      </div>
+    </section>
+
+    <fieldset>
+      <legend>Direction</legend>
+      <div class="seg" id="seg">
+        <label><input type="radio" name="dir" value="mostlyBn"><span>Mostly Bangla → English</span></label>
+        <label><input type="radio" name="dir" value="mostlyEn"><span>Mostly English → Bangla</span></label>
+      </div>
+      <details id="more">
+        <summary>More options
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <label class="option"><input type="radio" name="dir" value="onlyBn"><span>Only Bangla → English</span></label>
+        <label class="option"><input type="radio" name="dir" value="onlyEn"><span>Only English → Bangla</span></label>
+        <label class="option"><input type="radio" name="dir" value="custom"><span>Custom</span></label>
+        <div id="custom" hidden>
+          <input type="range" class="form-range" id="percent" min="0" max="100" aria-label="Percentage of Bangla questions">
+          <p id="ratio" class="small-text" aria-live="polite"></p>
+        </div>
+      </details>
+    </fieldset>
+  </main>
+  <footer class="pad" id="footer">
+    <p id="preview" aria-live="polite"></p>
+    <button type="button" class="btn btn-main w-100" id="start">Start practice</button>
+  </footer>
+</div>
+
+<!-- ===== PRACTICE ===== -->
+<div class="screen" id="practice" hidden>
+  <div class="top" id="top">
+    <div class="top-row pad">
+      <span id="timer" role="timer" aria-live="off">00:00</span>
+      <span id="label"></span>
+      <button type="button" class="btn btn-line" id="pause">Pause</button>
+    </div>
+    <div class="meter"><div id="meter"></div></div>
+  </div>
+  <main class="pad">
+    <p id="paused-label" class="badge-paused" role="status" hidden>Paused</p>
+    <ol id="questions" role="list" tabindex="-1" aria-label="Practice questions"></ol>
+    <!-- Finish summary -->
+    <section id="result" class="card-box" role="status" hidden>
+      <h2>Finished</h2>
+      <dl class="stats">
+        <div><dt>Time taken</dt><dd id="r-time"></dd></div>
+        <div><dt>Questions</dt><dd id="r-count"></dd></div>
+        <div><dt>Range</dt><dd id="r-range"></dd></div>
+      </dl>
+      <button type="button" class="btn btn-main" id="again">Practice again</button>
+    </section>
+  </main>
+  <div class="bottom pad">
+    <button type="button" class="btn btn-main" id="toggle">Show All Answers</button>
+    <button type="button" class="btn btn-line" id="back">← Back</button>
+  </div>
+</div>
+</div>
+
+<script>
+"use strict";
+/* ===== DATA ===== */
+// Always add new items at the END so serial numbers never change.
+const DATA = [
+  {en:"I read the newspaper every morning.",bn:"আমি প্রতিদিন সকালে খবরের কাগজ পড়ি।"},
+  {en:"It has been raining since morning.",bn:"সকাল থেকে বৃষ্টি হচ্ছে।"},
+  {en:"The train had left before we reached the station.",bn:"আমরা স্টেশনে পৌঁছানোর আগেই ট্রেনটি ছেড়ে গিয়েছিল।"},
+  {en:"Honesty is the best policy.",bn:"সততাই সর্বোৎকৃষ্ট পন্থা।"},
+  {en:"Water boils at one hundred degrees Celsius.",bn:"পানি একশ ডিগ্রি সেলসিয়াসে ফোটে।"},
+  {en:"He is too weak to walk.",bn:"সে এত দুর্বল যে হাঁটতে পারে না।"},
+  {en:"If you work hard, you will succeed.",bn:"তুমি কঠোর পরিশ্রম করলে সফল হবে।"},
+  {en:"The engineer is inspecting the bridge.",bn:"প্রকৌশলী সেতুটি পরিদর্শন করছেন।"},
+  {en:"Electricity has changed our way of life.",bn:"বিদ্যুৎ আমাদের জীবনযাত্রা বদলে দিয়েছে।"},
+  {en:"Have you ever visited Gazipur?",bn:"তুমি কি কখনো গাজীপুরে গিয়েছ?"},
+  {en:"Time and tide wait for none.",bn:"সময় ও স্রোত কারও জন্য অপেক্ষা করে না।"},
+  {en:"Trees help to keep the air clean.",bn:"গাছ বাতাস পরিষ্কার রাখতে সাহায্য করে।"}
+];
+const hash = text => {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
+  return (h >>> 0).toString(36);
+};
+const byId = new Map(), pairs = new Set();
+for (const item of DATA) {
+  if (!item || !item.en || !item.bn) continue;
+  const pair = JSON.stringify([item.en, item.bn]);
+  if (pairs.has(pair)) continue;
+  pairs.add(pair);
+  let id = hash(item.en);
+  if (byId.has(id)) id += "-" + hash(item.bn);
+  byId.set(id, { id, en: item.en, bn: item.bn });
+}
+const ITEMS = [...byId.values()], TOTAL = ITEMS.length, MIN = 10;
+
+/* ===== STORAGE ===== */
+const PREFIX = "translationPractice.", memory = {};
+let canStore = true;
+try { localStorage.setItem(PREFIX + "test", "1"); localStorage.removeItem(PREFIX + "test"); } catch { canStore = false; }
+const store = {
+  get(k) { if (k in memory) return memory[k]; try { return JSON.parse(localStorage.getItem(PREFIX + k)); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(PREFIX + k, JSON.stringify(v)); delete memory[k]; } catch { memory[k] = v; } }
+};
+
+/* ===== RANDOM ENGINE ===== */
+function randomInt(max) {
+  const limit = 4294967296 - (4294967296 % max), buf = new Uint32Array(1);
+  do { crypto.getRandomValues(buf); } while (buf[0] >= limit);
+  return buf[0] % max;
+}
+function shuffle(array) {
+  const a = array.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = randomInt(i + 1); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+// Shuffle bag per range
+function draw(pool, n, key) {
+  if (!canStore) return shuffle(pool).slice(0, n);
+  const ids = pool.map(x => x.id), saved = store.get(key);
+  let bag;
+  if (saved && Array.isArray(saved.bag) && Array.isArray(saved.known)) {
+    bag = saved.bag.filter(id => ids.includes(id));
+    const added = ids.filter(id => !saved.known.includes(id));
+    if (added.length) bag = shuffle(bag.concat(added));
+  } else bag = shuffle(ids);
+  const picked = new Set();
+  while (picked.size < n) {
+    if (!bag.length) bag = shuffle(ids.filter(id => !picked.has(id)));
+    picked.add(bag.pop());
+  }
+  store.set(key, { bag, known: ids });
+  return shuffle([...picked].map(id => byId.get(id)));
+}
+// true = show Bangla; avoids long streaks
+function directions(n, bangla) {
+  const major = Math.max(bangla, n - bangla), minor = n - major;
+  const maxRun = Math.max(2, Math.ceil(major / (minor + 1)));
+  const base = Array.from({ length: n }, (_, i) => i < bangla);
+  for (let t = 0; t < 100; t++) {
+    const a = shuffle(base); let run = 0;
+    if (a.every((v, i) => (run = i && v === a[i - 1] ? run + 1 : 1) <= maxRun)) return a;
+  }
+  const value = bangla >= n - bangla;
+  return shuffle(Array.from({ length: minor + 1 }, (_, i) => Math.floor(major / (minor + 1)) + (i < major % (minor + 1) ? 1 : 0)))
+    .flatMap((size, i) => Array(size).fill(value).concat(i < minor ? [!value] : []));
+}
+
+/* ===== RANGE LOGIC ===== */
+const PRESET = { mostlyBn: 80, mostlyEn: 20, onlyBn: 100, onlyEn: 0 };
+const NAME = { mostlyBn: "mostly Bangla", mostlyEn: "mostly English", onlyBn: "Bangla only", onlyEn: "English only" };
+const $ = id => document.getElementById(id);
+const clamp = (n, lo, hi) => Math.min(Math.max(n, lo), hi);
+const parse = (raw, fallback) => {
+  const n = String(raw ?? "").trim() === "" ? NaN : Math.trunc(Number(raw));
+  return Number.isFinite(n) ? n : fallback;
+};
+const state = { from: 1, to: TOTAL, count: null, direction: "mostlyBn", percent: 80 };
+function apply(s) {
+  if (!s) return;
+  state.from = clamp(parse(s.from, 1), 1, TOTAL);
+  state.to = clamp(parse(s.to, TOTAL), 1, TOTAL);
+  state.count = parse(s.count, null);
+  state.direction = s.direction === "custom" || Object.keys(PRESET).includes(s.direction) ? s.direction : "mostlyBn";
+  state.percent = clamp(parse(s.percent, 80), 0, 100);
+}
+function current() {
+  const lo = Math.min(state.from, state.to), hi = Math.max(state.from, state.to), size = hi - lo + 1;
+  return { lo, hi, size, valid: size >= MIN,
+    count: state.count === null ? size : clamp(state.count, Math.min(MIN, size), size),
+    percent: state.direction === "custom" ? state.percent : PRESET[state.direction] };
+}
+
+/* ===== HOME UI ===== */
+const buzz = () => { try { navigator.vibrate && navigator.vibrate(10); } catch {} };
+const put = (el, v) => { if (document.activeElement !== el) el.value = v; };
+function render() {
+  const c = current(), pos = v => TOTAL > 1 ? (v - 1) / (TOTAL - 1) : 0;
+  put($("from"), state.from); put($("to"), state.to);
+  $("s-from").value = c.lo; $("s-to").value = c.hi;
+  $("dual").style.setProperty("--a", pos(c.lo));
+  $("dual").style.setProperty("--b", pos(c.hi));
+  $("s-from").style.zIndex = pos(c.lo) > .5 ? 3 : 1;
+  $("s-to").style.zIndex = 2;
+  $("range-text").textContent = c.valid ? `${c.size} questions selected (Q${c.lo}–Q${c.hi} of ${TOTAL})` : "";
+  const error = c.valid ? "" : "Select at least 10 questions";
+  if ($("error").textContent !== error) $("error").textContent = error;
+  put($("count"), c.valid ? c.count : "");
+  $("count").disabled = !c.valid;
+  $("minus").disabled = !c.valid || c.count <= MIN;
+  $("plus").disabled = !c.valid || c.count >= c.size;
+  document.querySelectorAll("[name=dir]").forEach(r => { r.checked = r.value === state.direction; });
+  const main = state.direction.startsWith("mostly");
+  $("seg").classList.toggle("none", !main);
+  if (main) $("seg").style.setProperty("--i", state.direction === "mostlyEn" ? 1 : 0);
+  $("custom").hidden = state.direction !== "custom";
+  $("percent").value = state.percent;
+  $("ratio").textContent = c.valid ? `${Math.round(c.count * state.percent / 100)} of ${c.count} will be in Bangla` : "";
+  $("preview").textContent = c.valid
+    ? `${c.count} questions, Q${c.lo}–Q${c.hi}, ${NAME[state.direction] || state.percent + "% Bangla"}`
+    : "To start, select at least 10 questions.";
+  $("preview").className = c.valid ? "" : "bad";
+  $("start").disabled = !c.valid;
+  store.set("settings", { ...state, to: state.to === TOTAL ? null : state.to });
+}
+function ago(time) {
+  const m = Math.max(0, Math.floor((Date.now() - time) / 60000));
+  if (m < 1) return "Just now";
+  if (m < 60) return `${m} min ago`;
+  if (m < 1440) return `${Math.floor(m / 60)} hr ago`;
+  const d = Math.floor(m / 1440);
+  return `${d} ${d === 1 ? "day" : "days"} ago`;
+}
+function renderLast() {
+  const s = store.get("last"), ok = !!s && [s.at, s.from, s.to, s.count].every(Number.isFinite);
+  $("last").hidden = !ok; $("no-last").hidden = ok;
+  if (!ok) return;
+  $("l-range").textContent = `Q${s.from}–Q${s.to}`;
+  $("l-count").textContent = s.count;
+  $("l-time").textContent = Number.isFinite(s.ms) ? format(s.ms) : "Not recorded";
+  $("l-ago").textContent = ago(s.at);
+}
+
+["from", "to"].forEach(k => $(k).addEventListener("input", e => {
+  const n = parse(e.target.value, null);
+  if (n !== null) state[k] = clamp(n, 1, TOTAL);
+  render();
+}));
+$("row").addEventListener("focusout", e => {
+  if (e.relatedTarget !== $("from") && e.relatedTarget !== $("to") && state.from > state.to)
+    [state.from, state.to] = [state.to, state.from];
+  render();
+});
+$("all").addEventListener("click", () => { state.from = 1; state.to = TOTAL; buzz(); render(); });
+$("s-from").addEventListener("input", e => { const { hi } = current(); state.from = Math.min(+e.target.value, hi); state.to = hi; render(); });
+$("s-to").addEventListener("input", e => { const { lo } = current(); state.to = Math.max(+e.target.value, lo); state.from = lo; render(); });
+["s-from", "s-to"].forEach(id => $(id).addEventListener("change", buzz));
+function step(delta) {
+  const c = current(), n = clamp(c.count + delta, MIN, c.size);
+  state.count = n === c.size ? null : n;
+  buzz(); render();
+}
+$("minus").addEventListener("click", () => step(-1));
+$("plus").addEventListener("click", () => step(1));
+$("count").addEventListener("input", e => { state.count = parse(e.target.value, null); render(); });
+$("count").addEventListener("blur", () => {
+  const c = current();
+  if (c.valid && state.count !== null) state.count = c.count === c.size ? null : c.count;
+  render();
+});
+document.querySelectorAll("[name=dir]").forEach(r => r.addEventListener("change", () => { state.direction = r.value; buzz(); render(); }));
+$("percent").addEventListener("input", e => { state.percent = +e.target.value; render(); });
+$("repeat").addEventListener("click", () => {
+  apply(store.get("last")); render(); buzz();
+  $("more").open = !state.direction.startsWith("mostly");
+  $("filled").textContent = "Settings filled in. Press Start practice.";
+});
+document.addEventListener("focusin", e => { if (e.target.matches("input[type=number]")) $("footer").classList.add("typing"); });
+document.addEventListener("focusout", () => setTimeout(() => {
+  if (!document.activeElement.matches("input[type=number]")) $("footer").classList.remove("typing");
+}, 200));
+
+/* ===== TIMER ===== */
+let mode = "idle", intervalId = null, elapsed = 0, since = 0;
+function format(ms) {
+  const t = Math.floor(ms / 1000), h = Math.floor(t / 3600), pad = v => String(v).padStart(2, "0");
+  return `${h ? h + ":" : ""}${pad(Math.floor(t / 60) % 60)}:${pad(t % 60)}`;
+}
+const tick = () => { $("timer").textContent = format(elapsed + (mode === "running" ? Date.now() - since : 0)); };
+function setMode(next) {
+  if (mode === "running") elapsed += Date.now() - since;
+  clearInterval(intervalId);
+  mode = next;
+  if (next === "running") { since = Date.now(); intervalId = setInterval(tick, 250); }
+  tick();
+  $("top").classList.toggle("done", next === "done");
+  $("practice").classList.toggle("paused", next === "paused");
+  $("paused-label").hidden = next !== "paused";
+  $("questions").inert = next === "paused";
+  $("pause").textContent = next === "paused" ? "Resume" : "Pause";
+  $("pause").disabled = next === "done";
+  $("toggle").disabled = next === "paused";
+}
+function saveTime() { const s = store.get("last"); if (s) store.set("last", { ...s, ms: elapsed }); }
+
+/* ===== WAKE LOCK ===== */
+let lock = null, awake = false;
+async function keepAwake() {
+  awake = true;
+  if (!navigator.wakeLock || lock || document.visibilityState !== "visible") return;
+  try {
+    const l = await navigator.wakeLock.request("screen");
+    if (!awake || lock) { await l.release(); return; }
+    lock = l;
+    l.addEventListener("release", () => { if (lock === l) lock = null; });
+  } catch {}
+}
+function allowSleep() { awake = false; if (lock) lock.release().catch(() => {}); lock = null; }
+document.addEventListener("visibilitychange", () => { if (awake && document.visibilityState === "visible") keepAwake(); });
+
+/* ===== PRACTICE UI ===== */
+const list = $("questions");
+let showingAll = false, startedAt = 0, backTimer = null, session = null;
+
+function el(tag, text = "", cls = "") {
+  const e = document.createElement(tag);
+  e.textContent = text; e.className = cls;
+  return e;
+}
+function setOpen(li, open) {
+  li.classList.toggle("open", open);
+  li.firstChild.setAttribute("aria-expanded", open);
+}
+function progress() {
+  const shown = list.querySelectorAll("li.open").length;
+  $("meter").style.transform = `scaleX(${list.children.length ? shown / list.children.length : 0})`;
+  if (!shown) setShowAll(false);
+}
+function setShowAll(v) { showingAll = v; $("toggle").textContent = v ? "Hide All Answers" : "Show All Answers"; }
+function question(item, isBn, i) {
+  const [q, a] = isBn ? ["bn", "en"] : ["en", "bn"];
+  const li = el("li"), button = el("button", "", "q"), box = el("div", "", "ans"), inner = el("div");
+  button.type = "button";
+  button.setAttribute("aria-expanded", "false");
+  const text = el("span", item[q]), answer = el("p", `→ ${item[a]}`);
+  text.lang = q; answer.lang = a;
+  button.append(el("span", `${i + 1}.`, "num"), text);
+  inner.append(answer); box.append(inner); li.append(button, box);
+  button.addEventListener("click", () => { setOpen(li, !li.classList.contains("open")); progress(); });
+  return li;
+}
+function resetBack() {
+  clearTimeout(backTimer); backTimer = null;
+  $("back").textContent = "← Back";
+  $("back").classList.remove("warn");
+}
+function start() {
+  const c = current();
+  if (!c.valid) return;
+  const items = draw(ITEMS.slice(c.lo - 1, c.hi), c.count, `bag.${c.lo}-${c.hi}`);
+  const dirs = directions(c.count, Math.round(c.count * c.percent / 100));
+  session = { from: c.lo, to: c.hi, count: c.count };
+  store.set("last", { ...session, direction: state.direction, percent: state.percent, at: Date.now(), ms: null });
+  list.style.setProperty("--num", `${String(c.count).length + 1}ch`);
+  list.replaceChildren(...items.map((item, i) => question(item, dirs[i], i)));
+  $("label").textContent = `Q ${c.lo}–${c.hi}`;
+  $("result").hidden = true;
+  $("setup").hidden = true;
+  $("practice").hidden = false;
+  resetBack(); setShowAll(false); progress();
+  setMode("idle"); elapsed = 0; setMode("running");
+  startedAt = Date.now();
+  window.scrollTo(0, 0);
+  list.focus({ preventScroll: true });
+  keepAwake();
+}
+function leave() {
+  setMode("idle"); saveTime(); elapsed = 0;
+  allowSleep(); resetBack();
+  $("practice").hidden = true;
+  $("setup").hidden = false;
+  $("filled").textContent = "";
+  render(); renderLast();
+  window.scrollTo(0, 0);
+}
+$("start").addEventListener("click", () => { if ($("practice").hidden) { buzz(); start(); } });
+// Ignore accidental double taps right after starting
+$("practice").addEventListener("click", e => { if (Date.now() - startedAt < 400) { e.stopPropagation(); e.preventDefault(); } }, true);
+$("pause").addEventListener("click", () => setMode(mode === "paused" ? "running" : "paused"));
+$("toggle").addEventListener("click", () => {
+  const show = !showingAll;
+  [...list.children].forEach(li => setOpen(li, show));
+  setShowAll(show); progress();
+  if (show && mode === "running") {
+    setMode("done"); saveTime();
+    $("r-time").textContent = format(elapsed);
+    $("r-count").textContent = session.count;
+    $("r-range").textContent = `Q${session.from}–Q${session.to}`;
+    $("result").hidden = false;
+  }
+});
+$("back").addEventListener("click", e => {
+  if (backTimer === null) {
+    $("back").textContent = "Tap again to leave";
+    $("back").classList.add("warn");
+    backTimer = setTimeout(resetBack, 3000);
+  } else if (e.detail < 2) leave();
+});
+$("again").addEventListener("click", start);
+
+/* ===== INIT ===== */
+["s-from", "s-to", "from", "to"].forEach(id => { $(id).max = TOTAL; });
+apply(store.get("settings"));
+$("more").open = !state.direction.startsWith("mostly");
+render();
+renderLast();
+</script>
+</body>
+</html>
